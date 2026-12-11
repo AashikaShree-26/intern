@@ -1,0 +1,14 @@
+{
+  "name": "candidate-workflow",
+  "version": "1.0.0",
+  "description": "Candidate workflow assignment - workflow rules, validation, CSV loading and tests",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test",
+    "validate-data": "node src/validate-csv.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

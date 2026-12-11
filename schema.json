@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Candidate Application",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "application_id",
+    "role",
+    "status",
+    "submitted_date",
+    "reviewer_role"
+  ],
+  "properties": {
+    "application_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "owner",
+        "agent",
+        "requester"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "open",
+        "closed"
+      ]
+    },
+    "submitted_date": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Preserved as a string because sample values are placeholders such as 'Submitted Date 1'; date format requires confirmation from data-dictionary.csv."
+    },
+    "reviewer_role": {
+      "type": "string",
+      "enum": [
+        "recruiter",
+        "viewer"
+      ]
+    }
+  }
+}

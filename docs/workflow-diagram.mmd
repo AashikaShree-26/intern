@@ -1,0 +1,8 @@
+flowchart TD
+    C[Candidate] -->|Submit application| P[Pending]
+    P -->|Recruiter updates| O[Open]
+    P -->|Recruiter closes| X[Closed]
+    O -->|Recruiter closes| X
+    V[Viewer] -->|Read only| P
+    R[Recruiter] -->|Review and update| P
+    X -.->|Reopen not permitted| X

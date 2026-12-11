@@ -1,0 +1,134 @@
+Local verification performed while creating this package.
+
+npm test:
+
+> candidate-workflow@1.0.0 test
+> node --test
+
+TAP version 13
+# Subtest: candidate can submit; viewer cannot submit
+ok 1 - candidate can submit; viewer cannot submit
+  ---
+  duration_ms: 1.347341
+  type: 'test'
+  ...
+# Subtest: only recruiter can update status
+ok 2 - only recruiter can update status
+  ---
+  duration_ms: 0.237358
+  type: 'test'
+  ...
+# Subtest: permitted transitions work
+ok 3 - permitted transitions work
+  ---
+  duration_ms: 0.295525
+  type: 'test'
+  ...
+# Subtest: closed application cannot be reopened
+ok 4 - closed application cannot be reopened
+  ---
+  duration_ms: 0.15303
+  type: 'test'
+  ...
+# Subtest: viewer status update is denied
+ok 5 - viewer status update is denied
+  ---
+  duration_ms: 0.42412
+  type: 'test'
+  ...
+# Subtest: valid assignment record passes validation
+ok 6 - valid assignment record passes validation
+  ---
+  duration_ms: 0.30547
+  type: 'test'
+  ...
+# Subtest: missing application ID fails validation
+ok 7 - missing application ID fails validation
+  ---
+  duration_ms: 1.999324
+  type: 'test'
+  ...
+# Subtest: unknown status fails validation
+ok 8 - unknown status fails validation
+  ---
+  duration_ms: 0.158559
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 106.406391
+
+
+npm start:
+
+> candidate-workflow@1.0.0 start
+> node src/index.js
+
+=== Candidate Workflow Demo ===
+Loaded 24 application records.
+Valid records: 24
+Invalid records: 0
+
+Permission examples:
+Candidate can submit: [33mtrue[39m
+Recruiter can view: [33mtrue[39m
+Viewer can view: [33mtrue[39m
+
+Recruiter status update example:
+{
+  success: [33mtrue[39m,
+  message: [32m'Status updated successfully'[39m,
+  application: {
+    application_id: [32m'APPLICATION-0001'[39m,
+    role: [32m'owner'[39m,
+    status: [32m'open'[39m,
+    submitted_date: [32m'Submitted Date 1'[39m,
+    reviewer_role: [32m'recruiter'[39m
+  }
+}
+
+Viewer status update example:
+{
+  success: [33mfalse[39m,
+  message: [32m'Access denied: only recruiters can update status'[39m
+}
+
+
+npm run validate-data:
+
+> candidate-workflow@1.0.0 validate-data
+> node src/validate-csv.js
+
+CSV validation summary
+----------------------
+Total records: 24
+Row 2: VALID
+Row 3: VALID
+Row 4: VALID
+Row 5: VALID
+Row 6: VALID
+Row 7: VALID
+Row 8: VALID
+Row 9: VALID
+Row 10: VALID
+Row 11: VALID
+Row 12: VALID
+Row 13: VALID
+Row 14: VALID
+Row 15: VALID
+Row 16: VALID
+Row 17: VALID
+Row 18: VALID
+Row 19: VALID
+Row 20: VALID
+Row 21: VALID
+Row 22: VALID
+Row 23: VALID
+Row 24: VALID
+Row 25: VALID
